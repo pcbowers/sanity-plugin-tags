@@ -15,19 +15,25 @@
     "url": "git+ssh://git@github.com/pcbowers/sanity-plugin-tags.git"
   },
   "license": "MIT",
+  "sideEffects": [
+    "./dist/index.js",
+    "./dist/style.css"
+  ],
+  "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
       "source": "./src/index.ts",
-      "require": "./dist/index.js",
-      "import": "./dist/index.esm.js",
-      "default": "./dist/index.esm.js"
+      "default": "./dist/index.js"
+    },
+    "./style.css": {
+      "types": "./dist/style-css.d.ts",
+      "browser": "./dist/style.css",
+      "style": "./dist/style.css",
+      "node": "./dist/style-css.js",
+      "default": "./dist/style-css.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
-  "module": "./dist/index.esm.js",
-  "source": "./src/index.ts",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
@@ -36,22 +42,25 @@
     "v2-incompatible.js"
   ],
   "scripts": {
-    "build": "run-s clean && plugin-kit verify-package --silent && pkg-utils build --strict && pkg-utils --strict",
+    "build": "plugin-kit verify-package --silent && pkg-utils build --strict --check --clean",
     "clean": "rimraf dist",
     "format": "prettier --write --cache --ignore-unknown .",
     "link-watch": "plugin-kit link-watch",
     "lint": "eslint .",
-    "prepublishOnly": "run-s build",
+    "prepublishOnly": "npm run build",
     "watch": "pkg-utils watch --strict"
   },
   "dependencies": {
     "@sanity/incompatible-plugin": "^1.0.4",
-    "react-select": "^5.7.0"
+    "@sanity/ui": "^4.4.16",
+    "react-select": "^5.7.0",
+    "rxjs": "^7.8.0"
   },
   "devDependencies": {
-    "@sanity/pkg-utils": "^2.2.13",
-    "@sanity/plugin-kit": "^3.1.6",
-    "@types/react": "^18.0.28",
+    "@sanity/pkg-utils": "^14.3.5",
+    "@sanity/plugin-kit": "^12.0.0",
+    "@tsdown/css": "^0.23.9",
+    "@types/react": "^19.3.3",
     "@typescript-eslint/eslint-plugin": "^5.52.0",
     "@typescript-eslint/parser": "^5.52.0",
     "eslint": "^8.34.0",
@@ -63,25 +72,43 @@
     "npm-run-all": "^4.1.5",
     "prettier": "^2.8.4",
     "prettier-plugin-packagejson": "^2.4.3",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-is": "^18.2.0",
     "rimraf": "^4.1.2",
-    "rollup-plugin-postcss": "^4.0.2",
-    "typescript": "^4.9.5"
+    "typescript": "^6.0.3"
   },
   "peerDependencies": {
-    "react": "^18",
-    "rxjs": "^7.8.0",
-    "sanity": "^3",
-    "styled-components": "^5.3.6 || ^6.0.0"
+    "react": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0",
+    "styled-components": "^6.1.15"
   },
   "engines": {
-    "node": ">=14"
+    "node": ">=22.12"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./style.css": {
+        "types": "./dist/style-css.d.ts",
+        "browser": "./dist/style.css",
+        "style": "./dist/style.css",
+        "node": "./dist/style-css.js",
+        "default": "./dist/style-css.js"
+      },
+      "./package.json": "./package.json"
+    }
   },
   "authors": [
     "P Christopher Bowers <pcbowers@gmail.com>",
     "Leo Baker-Hytch <l.bakerhytch@gmail.com>"
   ],
-  "sanityExchangeUrl": "https://www.sanity.io/plugins/tags"
+  "sanityExchangeUrl": "https://www.sanity.io/plugins/tags",
+  "sanityPlugin": {
+    "verifyPackage": {
+      "bannedFiles": false,
+      "oxfmt": false,
+      "oxlint": false
+    }
+  }
 }

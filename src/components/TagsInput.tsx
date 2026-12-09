@@ -1,7 +1,6 @@
 import React, {forwardRef, useCallback, useEffect} from 'react'
 import Select from 'react-select'
 import CreatableSelect from 'react-select/creatable'
-import StateManagedSelect from 'react-select/dist/declarations/src/stateManager'
 import {set, unset, useFormValue} from 'sanity'
 import {usePrefersDark} from '@sanity/ui'
 import {
@@ -23,7 +22,7 @@ import {
   getTagsFromRelated,
 } from '../utils/observables'
 import {ReferenceCreateWarning, ReferencePredefinedWarning} from './ReferenceWarnings'
-import styles from './TagsInput.module.css'
+import * as styles from './TagsInput.module.css'
 
 // TODO: Allow reference creation inline
 // TODO: Allow reference merging inline (stretch ??)
@@ -33,7 +32,7 @@ import styles from './TagsInput.module.css'
 // TODO: Allow object editing inline (stretch ??)
 // TODO: Allow object deleting inline (stretch ??)
 
-export const TagsInput = forwardRef<StateManagedSelect, TagsInputProps>(
+export const TagsInput = forwardRef<Select, TagsInputProps>(
   (props: TagsInputProps, ref: React.Ref<Select>) => {
     const client = useClient()
     const documentType = useFormValue(['_type']) as string

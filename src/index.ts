@@ -1,3 +1,4 @@
+import '@sanity/ui/styles.css'
 import {definePlugin} from 'sanity'
 import {tagSchema} from './schemas/tag'
 import {tagsSchema} from './schemas/tags'
